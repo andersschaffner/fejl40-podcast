@@ -1,0 +1,25 @@
+name: Downloads til PostHog
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Antal dage tilbage"
+        default: "7"
+  push:
+    branches: [main]
+    paths: [posthog_sync.py, .github/workflows/posthog.yml]
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 posthog_sync.py
+        env:
+          OP3_TOKEN: ${{ secrets.OP3_TOKEN }}
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+          DAYS: ${{ inputs.days }}
