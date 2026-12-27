@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Fejl 40</title>
+    <link>https://andersschaffner.github.io/fejl40-podcast/</link>
+    <atom:link href="https://andersschaffner.github.io/fejl40-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>da</language>
+    <description>Fejl 40 er Anders Schäffners blog om produktudvikling, teknologi og AI. Her kan du høre indlæggene læst højt. Skrevet af Anders Schäffner. Oplæsningen er AI-genereret.</description>
+    <itunes:author>Anders Schäffner</itunes:author>
+    <itunes:image href="https://andersschaffner.github.io/fejl40-podcast/cover.jpg"/>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Technology"/>
+    <itunes:category text="Business"><itunes:category text="Management"/></itunes:category>
+  </channel>
+</rss>
