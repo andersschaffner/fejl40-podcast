@@ -99,12 +99,12 @@ def build():
         or "<p>Første afsnit er på vej.</p>"
     (ROOT / "index.html").write_text(f"""<!doctype html>
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{x(CFG['title'])} som podcast</title><link rel="alternate" type="application/rss+xml" href="feed.xml">
-<style>body{{margin:0;background:#0552A1;color:#FDFBDE;font:18px/1.6 system-ui,sans-serif}}
-main{{max-width:640px;margin:auto;padding:40px 20px}}a{{color:inherit}}h1{{font-size:40px;margin:20px 0 0}}
-h2{{font-size:22px;margin:0}}img{{width:200px;max-width:60%;display:block}}audio{{width:100%}}
-article{{margin-top:32px;padding-top:24px;border-top:2px solid #0884CE}}</style></head>
-<body><main><img src="cover.jpg" alt="Podcastens cover"><h1>{x(CFG['title'])}</h1>
+<title>{x(CFG['title'])} som podcast</title><link rel="icon" href="favicon.png"><link rel="alternate" type="application/rss+xml" href="feed.xml">
+<style>body{{margin:0;background:#FDFDE4;color:#0B1440;font:18px/1.6 system-ui,sans-serif}}
+main{{max-width:640px;margin:auto;padding:40px 20px}}a{{color:#0B5FC4}}h1{{position:absolute;clip-path:inset(50%)}}
+h2{{font-size:22px;margin:0}}img{{width:320px;max-width:80%;display:block;margin:-24px auto 0}}audio{{width:100%}}
+article{{margin-top:32px;padding-top:24px;border-top:2px solid #1E8FF0}}</style></head>
+<body><main><img src="cover.jpg" alt=""><h1>{x(CFG['title'])}</h1>
 <p>{x(CFG['description'])}</p><p><a href="{CFG['blog_url']}">Bloggen</a> · <a href="feed.xml">RSS-feed</a></p>{lst}</main></body></html>
 """, "utf-8")
     print(f"Feed bygget med {len(eps)} afsnit.")
