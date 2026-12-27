@@ -12,5 +12,17 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
     <itunes:category text="Business"><itunes:category text="Management"/></itunes:category>
+    <item>
+      <title>Hvorfor (og hvordan) du bør tilføje friktion til din AI-løsning</title>
+      <link>https://fejl40.substack.com/p/hvorfor-og-hvordan-du-bor-tilfoje-friktion</link>
+      <guid isPermaLink="false">fejl40-001-hvorfor-og-hvordan-du-boer-tilfoeje-friktion-til-din-ai-loes</guid>
+      <pubDate>Sun, 27 Dec 2026 19:16:07 +0000</pubDate>
+      <description>&lt;p&gt;Friktion er ikke fy! Om hvorfor det måske er vigtigere end nogensinde før at introducere friktion i produktoplevelser, med lidt tips til god friktion.&lt;/p&gt;&lt;p&gt;Læs indlægget: &lt;a href=&quot;https://fejl40.substack.com/p/hvorfor-og-hvordan-du-bor-tilfoje-friktion&quot;&gt;https://fejl40.substack.com/p/hvorfor-og-hvordan-du-bor-tilfoje-friktion&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Oprindeligt udgivet 15. januar 2024.&lt;/p&gt;&lt;p&gt;Få Fejl 40 gratis i din indbakke: &lt;a href=&quot;https://fejl40.substack.com&quot;&gt;https://fejl40.substack.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Skrevet af Anders Schäffner. Oplæsningen er AI-genereret.&lt;/p&gt;</description>
+      <enclosure url="https://andersschaffner.github.io/fejl40-podcast/audio/001-hvorfor-og-hvordan-du-boer-tilfoeje-friktion-til-din-ai-loes.mp3" length="9986468" type="audio/mpeg"/>
+      <itunes:duration>624</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
   </channel>
 </rss>
