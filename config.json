@@ -4,6 +4,7 @@
   "owner_email": "",
   "language": "da",
   "base_url": "https://andersschaffner.github.io/fejl40-podcast/",
+  "tracking_prefix": "https://op3.dev/e/",
   "blog_url": "https://fejl40.substack.com",
   "description": "Fejl 40 er Anders Schäffners blog om produktudvikling, teknologi og AI. Her kan du høre indlæggene læst højt. Skrevet af Anders Schäffner. Oplæsningen er AI-genereret.",
   "categories": [["Technology", null], ["Business", "Management"]]

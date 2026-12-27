@@ -14,6 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CFG = json.loads((ROOT / "config.json").read_text("utf-8"))
 BASE = CFG["base_url"]
+# Tæller downloads via OP3 (op3.dev). Tom "tracking_prefix" i config.json slår det fra.
+PREFIX = CFG.get("tracking_prefix", "")
+MEDIA = PREFIX + BASE.removeprefix("https://") if PREFIX else BASE
 
 
 MONTHS = "januar februar marts april maj juni juli august september oktober november december".split()
@@ -81,7 +84,7 @@ def build():
       <guid isPermaLink="false">{e['guid']}</guid>
       <pubDate>{format_datetime(datetime.fromisoformat(e['published']))}</pubDate>
       <description>{x(notes(e))}</description>
-      <enclosure url="{BASE}{e['file']}" length="{e['bytes']}" type="audio/mpeg"/>
+      <enclosure url="{MEDIA}{e['file']}" length="{e['bytes']}" type="audio/mpeg"/>
       <itunes:duration>{e['seconds']}</itunes:duration>
       <itunes:episode>{e['number']}</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
