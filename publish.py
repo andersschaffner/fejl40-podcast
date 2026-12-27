@@ -87,7 +87,7 @@ def build():
     <language>{CFG['language']}</language>
     <description>{x(CFG['description'])}</description>
     <itunes:author>{x(CFG['author'])}</itunes:author>{owner}
-    <itunes:image href="{BASE}cover.jpg"/>
+    <itunes:image href="{BASE}fejl40-logo.jpg"/>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>{cats}{items}
   </channel>
@@ -104,7 +104,7 @@ def build():
 main{{max-width:640px;margin:auto;padding:40px 20px}}a{{color:#0B5FC4}}h1{{position:absolute;clip-path:inset(50%)}}
 h2{{font-size:22px;margin:0}}img{{width:320px;max-width:80%;display:block;margin:-24px auto 0}}audio{{width:100%}}
 article{{margin-top:32px;padding-top:24px;border-top:2px solid #1E8FF0}}</style></head>
-<body><main><img src="cover.jpg" alt=""><h1>{x(CFG['title'])}</h1>
+<body><main><img src="fejl40-logo.jpg" alt=""><h1>{x(CFG['title'])}</h1>
 <p>{x(CFG['description'])}</p><p><a href="{CFG['blog_url']}">Bloggen</a> · <a href="feed.xml">RSS-feed</a></p>{lst}</main></body></html>
 """, "utf-8")
     print(f"Feed bygget med {len(eps)} afsnit.")
