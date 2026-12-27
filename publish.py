@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fejl 40-podcast: tilføj et afsnit og byg feed.xml og index.html.
 
-Nyt afsnit:  python3 publish.py --mp3 fil.mp3 --title "..." --summary "..." --link URL
+Nyt afsnit:  python3 publish.py --mp3 fil.mp3 --title "..." --summary "..." --link URL --date 2026-12-15
+             (--date er datoen, hvor blogindlægget blev udgivet)
 Kun byg:     python3 publish.py
 """
 import argparse, json, re, subprocess, sys
@@ -15,6 +16,14 @@ CFG = json.loads((ROOT / "config.json").read_text("utf-8"))
 BASE = CFG["base_url"]
 
 
+MONTHS = "januar februar marts april maj juni juli august september oktober november december".split()
+
+
+def dansk_dato(iso):
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    return f"{d.day}. {MONTHS[d.month - 1]} {d.year}"
+
+
 def slugify(s):
     s = s.lower().replace("æ", "ae").replace("ø", "oe").replace("å", "aa").replace("ä", "ae").replace("ö", "oe")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60].strip("-")
@@ -25,6 +34,10 @@ def load():
 
 
 def add(a):
+    try:
+        dansk_dato(a.date)
+    except ValueError:
+        sys.exit("--date skal skrives som ÅÅÅÅ-MM-DD.")
     eps = load()
     slug = slugify(a.title)
     if any(e["link"] == a.link or e["slug"] == slug for e in eps):
@@ -43,7 +56,7 @@ def add(a):
     except subprocess.CalledProcessError:
         out.unlink(missing_ok=True)
         sys.exit("Lydfilen kunne ikke behandles. Intet er udgivet.")
-    ep = {"number": n, "slug": slug, "title": a.title, "summary": a.summary, "link": a.link,
+    ep = {"number": n, "slug": slug, "title": a.title, "summary": a.summary, "link": a.link, "post_date": a.date,
           "file": f"audio/{out.name}", "bytes": out.stat().st_size, "seconds": round(secs),
           "guid": f"fejl40-{name}", "published": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     (ROOT / "episodes" / f"{name}.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2) + "\n", "utf-8")
@@ -53,6 +66,7 @@ def add(a):
 def notes(e):
     return (f"<p>{escape(e['summary'])}</p>"
             f"<p>Læs indlægget: <a href=\"{escape(e['link'])}\">{escape(e['link'])}</a></p>"
+            f"<p>Oprindeligt udgivet {dansk_dato(e['post_date'])}.</p>"
             f"<p>Få Fejl 40 gratis i din indbakke: <a href=\"{CFG['blog_url']}\">{CFG['blog_url']}</a></p>"
             f"<p>Skrevet af {escape(CFG['author'])}. Oplæsningen er AI-genereret.</p>")
 
@@ -94,6 +108,7 @@ def build():
 </rss>
 """, "utf-8")
     lst = "".join(f"<article><h2>{x(e['title'])}</h2><p>{x(e['summary'])}</p>"
+                  f"<p><small>Oprindeligt udgivet {dansk_dato(e['post_date'])}</small></p>"
                   f"<audio controls preload=\"none\" src=\"{e['file']}\"></audio>"
                   f"<p><a href=\"{x(e['link'])}\">Læs indlægget</a></p></article>" for e in eps) \
         or "<p>Første afsnit er på vej.</p>"
@@ -111,12 +126,12 @@ article{{margin-top:32px;padding-top:24px;border-top:2px solid #1E8FF0}}</style>
 
 
 p = argparse.ArgumentParser()
-for f in ("mp3", "title", "summary", "link"):
+for f in ("mp3", "title", "summary", "link", "date"):
     p.add_argument("--" + f)
 a = p.parse_args()
-given = [a.mp3, a.title, a.summary, a.link]
+given = [a.mp3, a.title, a.summary, a.link, a.date]
 if any(given):
     if not all(given):
-        sys.exit("Et nyt afsnit kræver --mp3, --title, --summary og --link.")
+        sys.exit("Et nyt afsnit kræver --mp3, --title, --summary, --link og --date.")
     add(a)
 build()
